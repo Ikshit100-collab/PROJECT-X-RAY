@@ -1,0 +1,24 @@
+{
+  "name": "project-xray",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AI-powered software reverse-engineering and application intelligence platform powered by REA (rea-agents).",
+  "type": "module",
+  "workspaces": [
+    "apps/api",
+    "apps/web"
+  ],
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "scripts": {
+    "dev": "npm run dev --workspace=apps/api",
+    "dev:web": "npm run dev --workspace=apps/web",
+    "build": "npm run build --workspace=apps/web && npm run build --workspace=apps/api",
+    "build:api": "npm run build --workspace=apps/api",
+    "build:web": "npm run build --workspace=apps/web",
+    "start": "npm run start --workspace=apps/api",
+    "check": "npm run check --workspace=apps/api && npm run check --workspace=apps/web",
+    "test": "node apps/api/scripts/test-apk-engine.mjs && node apps/api/scripts/test-static-engine.mjs && node apps/api/scripts/test-binary-engine.mjs && node apps/api/scripts/test-string-intel.mjs && node apps/api/scripts/test-security-engine.mjs && node apps/api/scripts/test-compare-engine.mjs && node apps/api/scripts/test-copilot.mjs && node apps/api/scripts/test-lab.mjs && node apps/api/scripts/test-ext-intel.mjs"
+  }
+}
