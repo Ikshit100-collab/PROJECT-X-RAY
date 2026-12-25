@@ -63,15 +63,21 @@ async function jsonFetch<T>(url: string, init?: RequestInit): Promise<T> {
   const headers = new Headers(init?.headers);
   if (token) headers.set("Authorization", `Bearer ${token}`);
   const res = await fetch(apiUrl(url), { ...init, headers });
+  const contentType = res.headers.get("content-type") || "";
   if (!res.ok) {
     let message = `Request failed (${res.status})`;
-    try {
-      const err = (await res.json()) as { error?: string };
-      if (err?.error) message = err.error;
-    } catch {
-      // Ignore
+    if (contentType.includes("application/json")) {
+      try {
+        const err = (await res.json()) as { error?: string };
+        if (err?.error) message = err.error;
+      } catch {
+        // Ignore
+      }
     }
     throw new Error(message);
+  }
+  if (!contentType.includes("application/json")) {
+    throw new Error(`API returned non-JSON response (${contentType || "unknown"}) for ${url}.`);
   }
   return res.json() as Promise<T>;
 }
