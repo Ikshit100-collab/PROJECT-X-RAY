@@ -34,6 +34,12 @@ import type {
 } from "./types";
 
 const TOKEN_KEY = "xray_session_token";
+export const API_BASE = ((import.meta.env.VITE_API_BASE_URL as string | undefined) ?? "").trim().replace(/\/+$/, "");
+
+export function apiUrl(path: string): string {
+  if (/^https?:\/\//i.test(path)) return path;
+  return `${API_BASE}${path.startsWith("/") ? path : `/${path}`}`;
+}
 
 export function getStoredToken(): string | null {
   try {
@@ -56,7 +62,7 @@ async function jsonFetch<T>(url: string, init?: RequestInit): Promise<T> {
   const token = getStoredToken();
   const headers = new Headers(init?.headers);
   if (token) headers.set("Authorization", `Bearer ${token}`);
-  const res = await fetch(url, { ...init, headers });
+  const res = await fetch(apiUrl(url), { ...init, headers });
   if (!res.ok) {
     let message = `Request failed (${res.status})`;
     try {
@@ -273,7 +279,7 @@ export const api = {
       `/api/ext-intel/lookup/android-doc?q=${encodeURIComponent(q)}`
     ),
   reportUrl: (projectId: string, format: "markdown" | "json") =>
-    `/api/projects/${encodeURIComponent(projectId)}/report?format=${format}`,
+    apiUrl(`/api/projects/${encodeURIComponent(projectId)}/report?format=${format}`),
   history: () => jsonFetch<{ jobs: HistoryJobItem[] }>("/api/history"),
   reports: () => jsonFetch<{ reports: ProjectSummary[] }>("/api/reports"),
   stringsIntel: (q?: string, category?: string, isRegex = false, source?: string) => {

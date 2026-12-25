@@ -45,7 +45,7 @@ import {
   XAxis,
   YAxis,
 } from "recharts";
-import { api, getStoredToken, setStoredToken } from "./api";
+import { api, apiUrl, getStoredToken, setStoredToken } from "./api";
 import { CopilotChat } from "./components/CopilotChat";
 import {
   CollapsibleSection,
@@ -247,7 +247,7 @@ export default function App() {
   }, [selectedProjectId, loadProject]);
 
   useEffect(() => {
-    const es = new EventSource("/api/events");
+    const es = new EventSource(apiUrl("/api/events"));
     es.addEventListener("connected", () => setSseConnected(true));
     const onUpdate = () => {
       void refreshData();
