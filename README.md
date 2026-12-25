@@ -2,7 +2,8 @@
 
 **AI-assisted software reverse-engineering, static security auditing, and application intelligence workstation** — inspired by **ANY.RUN, Radare2, Lab7, and ARGUS**, powered by pure-TypeScript offline engines and the unmodified **REA (`rea-agents` v7.2.0)** engine.
 
-> **Live Deployment:** *(Paste your public Vercel / custom domain URL here — send it to me and I will update this badge and link immediately.)*
+> **Live Deployment:** [https://project-x-ray-weld.vercel.app/](https://project-x-ray-weld.vercel.app/)  
+> [![Live Demo](https://img.shields.io/badge/Live%20Demo-project--x--ray--weld.vercel.app-00e87b?style=flat-square&logo=vercel&logoColor=white)](https://project-x-ray-weld.vercel.app/)
 
 ## Core Modules
 
